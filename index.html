@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Escape Tsunami Roblox Gacha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Monetag -->
+<script src="https://quge5.com/88/tag.min.js" data-zone="218677" async data-cfasync="false"></script>
+<!-- PropellerAds disabled - causing mobile issues
+<!-- <script>(function (s) { s.dataset.zone = '10715083', s.src = 'https://al5sm.com/tag.min.js' })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script src="https://5gvci.com/act/files/tag.min.js?z=10715084" data-cfasync="false" async></script> -->
+
+<body>
+    <div class="bg-fx">
+        <div class="wv"></div>
+        <div class="wv"></div>
+        <div class="wv"></div>
+    </div>
+    <div class="ptcls" id="ptcls"></div>
+    <div class="screen-flash" id="sFlash"></div>
+    <canvas id="confettiCanvas"></canvas>
+    <div class="gacha-overlay" id="gachaOv">
+        <div class="gacha-bg" id="gachaBg"></div><canvas id="gachaCanvas"></canvas>
+        <div class="gacha-text" id="gachaTxt"></div>
+    </div>
+    <div class="result-wrap" id="resultWrap">
+        <div class="r-card" id="rCard"><span class="r-badge" id="rBadge"></span><span class="r-icon" id="rIcon"></span>
+            <div class="r-title" id="rTitle"></div>
+            <div class="r-desc" id="rDesc"></div>
+            <div class="r-tip" id="rTip"></div>
+            <div class="r-ref" id="rRef">
+                <div class="r-ref-lbl">Your Reward Ref ID</div>
+                <div class="r-ref-id" id="rRefId" onclick="copyRef()"></div>
+                <div class="r-ref-copy">tap to copy</div>
+            </div>
+            <div class="r-user" id="rUser" style="margin-top:16px">
+                <div class="r-ref-lbl">🎮 Roblox Username</div>
+                <div class="r-user-wrap">
+                    <input type="text" class="r-user-inp" id="rUserInp" placeholder="Enter your Roblox username"
+                        autocomplete="off">
+                    <button type="button" class="r-user-btn" id="rUserBtn">Save</button>
+                </div>
+                <div class="r-user-hint">Required for verification</div>
+            </div>
+        </div>
+        <div class="r-btns"><button class="btn-a btn-sp" id="btnAgain" disabled>🎲 Spin Again</button><button
+                class="btn-a btn-back" id="btnBack">🔙 Back</button></div>
+    </div>
+    <button class="fb fb-snd" id="sndBtn">🔊</button>
+    <button class="fb fb-set" id="setBtn">⚙️</button>
+    <div class="pin-ov" id="pinOv">
+        <div class="pin-box">
+            <div class="pin-t">🔒 ADMIN</div>
+            <div class="pin-st">Enter PIN</div><input type="password" class="pin-inp" id="pinInp" maxlength="8"
+                placeholder="••••" inputmode="numeric" autocomplete="off">
+            <div class="pin-er" id="pinEr"></div>
+            <div class="pin-acts"><button class="pin-b pin-no" id="pinNo">Cancel</button><button class="pin-b pin-ok"
+                    id="pinOk">Unlock</button></div>
+        </div>
+    </div>
+    <div class="adm-ov" id="admOv"></div>
+    <div class="adm-pan" id="admPan">
+        <div class="adm-hdr"><span class="adm-ti">⚙️ ADMIN</span><button class="adm-cl" id="admCl">✕</button></div>
+        <div class="conn-status conn-off" id="connSt">
+            <div class="conn-dot"></div><span id="connTxt">Connecting...</span>
+        </div>
+        <div class="adm-s">
+            <div class="adm-lb">🎁 Global Reward Limit</div>
+            <div class="lc-ctrl">
+                <div class="lc-row"><label>Max rewards:</label><input type="number" id="aLim" min="1" max="9999"
+                        value="10"></div>
+                <div class="ls"><span class="ls-t">Claimed:</span><span class="ls-v c1" id="aGiv">0</span></div>
+                <div class="ls" style="margin-top:6px"><span class="ls-t">Remaining:</span><span class="ls-v c3"
+                        id="aLeft">10</span></div>
+            </div>
+            <button class="ab ab-r" id="btnReset" style="margin-top:10px">🔄 Reset & Set New Limit</button>
+        </div>
+        <div class="adm-s">
+            <div class="adm-lb">📋 Claims Table (<span id="claimCount">0</span>)</div>
+            <div class="claims-wrap">
+                <table class="claims-tbl">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ref ID</th>
+                            <th>Username</th>
+                            <th>Rarity</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="claimsBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="adm-s">
+            <div class="adm-lb">🎯 Drop Rates</div>
+            <div class="ti ok" id="tInd">
+                <div class="ti-l">Total</div>
+                <div class="ti-v" id="tVal">100%</div>
+                <div class="ti-h" id="tHint">✅ OK</div>
+            </div>
+            <div class="ch-g g0">
+                <div class="ch-top"><span class="ch-nm">🔄 Try Again</span><span class="ch-v" id="d0">60%</span></div>
+                <input type="range" class="ch-sl" id="s0" min="0" max="100" value="60" step="0.1">
+                <div class="ch-ir"><input type="number" class="ch-in" id="i0" value="60" min="0" max="100"
+                        step="0.1"><span class="ch-pc">%</span></div>
+            </div>
+            <div class="ch-g g1">
+                <div class="ch-top"><span class="ch-nm">✨ Celestial</span><span class="ch-v" id="d1">25%</span></div>
+                <input type="range" class="ch-sl" id="s1" min="0" max="100" value="25" step="0.1">
+                <div class="ch-ir"><input type="number" class="ch-in" id="i1" value="25" min="0" max="100"
+                        step="0.1"><span class="ch-pc">%</span></div>
+            </div>
+            <div class="ch-g g2">
+                <div class="ch-top"><span class="ch-nm">🔥 Divine</span><span class="ch-v" id="d2">14.9%</span></div>
+                <input type="range" class="ch-sl" id="s2" min="0" max="100" value="14.9" step="0.1">
+                <div class="ch-ir"><input type="number" class="ch-in" id="i2" value="14.9" min="0" max="100"
+                        step="0.1"><span class="ch-pc">%</span></div>
+            </div>
+            <div class="ch-g g3">
+                <div class="ch-top"><span class="ch-nm">🌟 Infinity</span><span class="ch-v" id="d3">0.1%</span></div>
+                <input type="range" class="ch-sl" id="s3" min="0" max="100" value="0.1" step="0.01">
+                <div class="ch-ir"><input type="number" class="ch-in" id="i3" value="0.1" min="0" max="100"
+                        step="0.01"><span class="ch-pc">%</span></div>
+            </div>
+            <button class="ab ab-b" onclick="aBal()">⚖️ Auto-Balance</button>
+        </div>
+        <div class="adm-s">
+            <div class="adm-lb">🎮 Presets</div>
+            <div class="prsts">
+                <button class="pr-b" onclick="aPre(60,25,14.9,0.1)"><span class="pr-n">Default</span><span
+                        class="pr-v">60/25/14.9/0.1</span></button>
+                <button class="pr-b" onclick="aPre(40,30,29.5,0.5)"><span class="pr-n">Generous</span><span
+                        class="pr-v">40/30/29.5/0.5</span></button>
+                <button class="pr-b" onclick="aPre(75,15,9.9,0.1)"><span class="pr-n">Stingy</span><span
+                        class="pr-v">75/15/9.9/0.1</span></button>
+                <button class="pr-b" onclick="aPre(85,10,4.95,0.05)"><span class="pr-n">Ultra Rare</span><span
+                        class="pr-v">85/10/4.95/0.05</span></button>
+            </div>
+        </div>
+        <div class="adm-s">
+            <div class="adm-lb">🔑 Change PIN</div>
+            <div class="pc-w"><input type="password" class="pc-i" id="nPin" maxlength="8" placeholder="New"
+                    inputmode="numeric"><button class="pc-s" onclick="cPin()">Save</button></div>
+        </div>
+    </div>
+    <div class="container">
+        <header class="hdr"><span class="hdr-logo">ESCAPE TSUNAMI</span><span class="hdr-badge">🎮 ROBLOX</span>
+        </header>
+        <section class="hero" id="hero">
+            <span class="hero-ic">🌊</span>
+            <h1>ESCAPE TSUNAMI<br>ROBLOX GACHA</h1>
+            <p class="hero-sub">⚡ Temukan Strategi Rahasia ⚡</p>
+            <p>Spin dan temukan strategi rahasia escape yang digunakan pemain Roblox terbaik!</p>
+            <div class="glim" id="glimD">
+                <span class="glim-ic">🎁</span>
+                <div class="glim-info">
+                    <div><span class="glim-num" id="glimN">10</span> <span class="glim-lbl">rewards left</span></div>
+                    <div class="glim-live">
+                        <div class="glim-dot"></div> Shared across all players <span class="glim-mode mode-online"
+                            id="glimMode">ONLINE</span>
+                    </div>
+                </div>
+                <div class="glim-bar">
+                    <div class="glim-fill" id="glimF" style="width:100%"></div>
+                </div>
+            </div>
+            <div class="lc">
+                <div class="lc-c lc-0">🔄 <span id=""></span></div>
+                <div class="lc-c lc-1">✨ <span id="">Celestial</span></div>
+                <div class="lc-c lc-2">🔥 <span id="">Divine</span></div>
+                <div class="lc-c lc-3">🌟 <span id="">Infinity</span></div>
+            </div>
+            <button class="spin-btn" id="spinBtn"><span class="dice">🎲</span> SPIN GACHA</button>
+            <div class="dep-msg" id="depMsg">🎁 All rewards claimed!<br><small>Come back when admin resets.</small>
+            </div>
+            <div class="stats">
+                <div class="st"><span class="st-n" id="stS">0</span><span class="st-l">Spins</span></div>
+                <div class="st"><span class="st-n" id="stB">—</span><span class="st-l">Best</span></div>
+                <div class="st"><span class="st-n" id="stO">2.4k</span><span class="st-l">Online</span></div>
+            </div>
+        </section>
+        <div class="ad-slot"><span class="ad-ph">Banner Ad</span></div>
+        <div class="recent">
+            <div class="recent-t">
+                <div class="rdot"></div> Recent Discoveries (Live)
+            </div>
+            <div class="recent-list" id="recentList">
+                <div class="recent-empty">No discoveries yet!</div>
+            </div>
+        </div>
+        <div class="coll">
+            <div class="coll-t">📊 Your Collection</div>
+            <div class="coll-r"><span class="coll-l c0">🔄 Try Again</span>
+                <div class="coll-tr">
+                    <div class="coll-f f0" id="b0"></div>
+                </div><span class="coll-n c0" id="n0">0</span>
+            </div>
+            <div class="coll-r"><span class="coll-l c1">✨ Celestial</span>
+                <div class="coll-tr">
+                    <div class="coll-f f1" id="b1"></div>
+                </div><span class="coll-n c1" id="n1">0</span>
+            </div>
+            <div class="coll-r"><span class="coll-l c2">🔥 Divine</span>
+                <div class="coll-tr">
+                    <div class="coll-f f2" id="b2"></div>
+                </div><span class="coll-n c2" id="n2">0</span>
+            </div>
+            <div class="coll-r"><span class="coll-l c3">🌟 Infinity</span>
+                <div class="coll-tr">
+                    <div class="coll-f f3" id="b3"></div>
+                </div><span class="coll-n c3" id="n3">0</span>
+            </div>
+        </div>
+        <div class="eng">
+            <div class="eng-m"><span>🌟</span><span>Infinity 0.1% — legendary!</span></div>
+            <div class="eng-m"><span>🔥</span><span>Divine used by pro players.</span></div>
+            <div class="eng-m"><span>✨</span><span>Every spin gets you closer!</span></div>
+        </div>
+        <footer class="footer">
+            <!-- Smartlink for booster.invitationai.my.id -->
+            <p>Roblox community tips & tricks 🌊 | <a
+                    href="https://www.effectivegatecpm.com/v1f8ew6y?key=1a1b21146d1b0b56d89a072fc7ec7d86"
+                    target="_blank" style="color:var(--cyan);text-decoration:underline;">Get Free Robux!</a></p>
+            <span>ESCAPE TSUNAMI GACHA 2025</span>
+        </footer>
+    </div>
+
+    <!-- Old effectivegatecpm ads removed - using quge5.com now -->
+    <div id="container-c8be268cf4bab1a9e0046f32059f294e"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
