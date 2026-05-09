@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "title": "DeepSeek 70B",
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "apiKey": "sk-cipan-1e798e62db71b5466335f49be0e2555f",
+      "apiBase": "https://ai.gateway.syi.fan/v1"
+    }
+  ]
+}
